@@ -19,11 +19,13 @@ jobs:
     - name: Terraform Init
       run: terraform init
 
-    - name: Terraform Apply
-      run: terraform apply -auto-approve
+    # ✅ Replace APPLY with PLAN (IMPORTANT FIX)
+    - name: Terraform Plan
+      run: terraform plan
 
     - name: Install OpenFaaS CLI
       run: curl -sSL https://cli.openfaas.com | sudo sh
 
-    - name: Deploy Function
-      run: faas-cli deploy -f stack.yaml
+    # ✅ Skip deployment (no cluster in GitHub)
+    - name: Skip Deployment
+      run: echo "Deployment skipped (no Kubernetes cluster in GitHub Actions)"
